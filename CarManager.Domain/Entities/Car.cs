@@ -1,4 +1,6 @@
-﻿namespace CarManager.Domain.Entities
+﻿using CarManager.Domain.Enums;
+
+namespace CarManager.Domain.Entities
 {
     public class Car
     {
@@ -15,9 +17,10 @@
         public DateTime LastUpdatedAt { get; set; } = DateTime.UtcNow;
         public string OwnerId { get; set; } = null!;
         public ApplicationUser Owner { get; set; } = null!;
-        public string EngineType { get; set; } = null!;
-        public string TransmissionType { get; set; } = null!;
-        public string FuelType { get; set; } = null!;
+        public EngineType EngineType { get; set; }
+        public TransmissionType TransmissionType { get; set; }
+        public FuelType FuelType { get; set; }
+        public BodyType BodyType { get; set; }
         public int Mileage { get; set; }
         public string Condition { get; set; } = null!;
         public string? VIN { get; set; }
