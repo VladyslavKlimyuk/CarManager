@@ -1,0 +1,21 @@
+﻿@model CarManager.Application.DTOs.CarDto
+@{
+    ViewData["Title"] = "Информация об авто";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h1>@Model.Brand @Model.Model</h1>
+<ul class="list-group">
+    <li class="list-group-item">Год выпуска: @Model.Year</li>
+    <li class="list-group-item">Цена: @Model.Price</li>
+    <li class="list-group-item">Цвет: @Model.Color</li>
+    <li class="list-group-item">Пробег: @Model.Mileage</li>
+    <li class="list-group-item">Тип двигателя: @Model.EngineType</li>
+    <li class="list-group-item">Топливо: @Model.FuelType</li>
+    <li class="list-group-item">Кузов: @Model.BodyType</li>
+    <li class="list-group-item">Описание: @Model.Description</li>
+    <li class="list-group-item">VIN: @Model.VIN</li>
+</ul>
+<p>
+    <a href="/Car/Edit/@Model.Id" class="btn btn-warning">Редактировать</a>
+    <a href="/Car/Delete/@Model.Id" class="btn btn-danger">Удалить</a>
+</p>

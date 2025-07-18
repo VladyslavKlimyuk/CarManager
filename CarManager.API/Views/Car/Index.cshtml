@@ -1,0 +1,36 @@
+﻿@model IEnumerable<CarManager.Application.DTOs.CarDto>
+@{
+    ViewData["Title"] = "Все автомобили";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h1>Список автомобилей</h1>
+<p>
+    <a href="/Car/Create" class="btn btn-primary">Добавить авто</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Марка</th>
+            <th>Модель</th>
+            <th>Год</th>
+            <th>Цена</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var car in Model)
+        {
+            <tr>
+                <td>@car.Brand</td>
+                <td>@car.Model</td>
+                <td>@car.Year</td>
+                <td>@car.Price.ToString("C")</td>
+                <td>
+                    <a href="/Car/Details/@car.Id" class="btn btn-sm btn-info">Подробнее</a>
+                    <a href="/Car/Edit/@car.Id" class="btn btn-sm btn-warning">Редактировать</a>
+                    <a href="/Car/Delete/@car.Id" class="btn btn-sm btn-danger">Удалить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

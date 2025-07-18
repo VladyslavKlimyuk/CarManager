@@ -1,0 +1,70 @@
+﻿@using CarManager.Domain.Enums
+
+@model CarManager.Application.DTOs.CarDto
+@{
+    ViewData["Title"] = Model.Id == Guid.Empty ? "Добавить авто" : "Редактировать авто";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="@(Model.Id == Guid.Empty ? "Create" : "Edit")" method="post">
+    @if (Model.Id != Guid.Empty)
+    {
+        <input type="hidden" asp-for="Id" />
+    }
+    <div class="mb-3">
+        <label asp-for="Brand" class="form-label"></label>
+        <input asp-for="Brand" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Model" class="form-label"></label>
+        <input asp-for="Model" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Year" class="form-label"></label>
+        <input asp-for="Year" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Color" class="form-label"></label>
+        <input asp-for="Color" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Mileage" class="form-label"></label>
+        <input asp-for="Mileage" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="VIN" class="form-label"></label>
+        <input asp-for="VIN" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="EngineType" class="form-label"></label>
+        <select asp-for="EngineType" asp-items="Html.GetEnumSelectList<EngineType>()" class="form-control"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TransmissionType" class="form-label"></label>
+        <select asp-for="TransmissionType" asp-items="Html.GetEnumSelectList<TransmissionType>()" class="form-control"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="FuelType" class="form-label"></label>
+        <select asp-for="FuelType" asp-items="Html.GetEnumSelectList<FuelType>()" class="form-control"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="BodyType" class="form-label"></label>
+        <select asp-for="BodyType" asp-items="Html.GetEnumSelectList<BodyType>()" class="form-control"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Condition" class="form-label"></label>
+        <input asp-for="Condition" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="/Car" class="btn btn-secondary">Отмена</a>
+</form>
