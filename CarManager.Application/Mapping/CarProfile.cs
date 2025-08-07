@@ -8,7 +8,7 @@ namespace CarManager.Application.Mapping
     {
         public CarProfile()
         {
-            CreateMap<Car, CarDto>().ReverseMap();
+            CreateMap<CarDto, Car>().ReverseMap();
         }
     }
 }

@@ -16,6 +16,27 @@ namespace CarManager.Infrastructure.Persistence
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Car>(entity =>
+            {
+                entity.Property(e => e.EngineType)
+                    .HasConversion<string>();
+
+                entity.Property(e => e.TransmissionType)
+                    .HasConversion<string>();
+
+                entity.Property(e => e.FuelType)
+                    .HasConversion<string>();
+
+                entity.Property(e => e.BodyType)
+                    .HasConversion<string>();
+            });
+
+            modelBuilder.Entity<Car>()
+                .HasOne(c => c.Buyer)
+                .WithMany()
+                .HasForeignKey(c => c.BuyerId)
+                .OnDelete(DeleteBehavior.SetNull);
         }
     }
 }

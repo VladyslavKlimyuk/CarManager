@@ -1,16 +1,37 @@
-﻿namespace CarManager.Domain.Enums
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace CarManager.Domain.Enums
 {
     public enum EngineType
     {
-        None = 0, // Двигатель не указан
-        Petrol = 1, // Бензиновый двигатель
-        Diesel = 2, // Дизельный двигатель
-        Electric = 3, // Электрический двигатель
-        Hybrid = 4, // Гибридный двигатель
-        Hydrogen = 5, // Водородный двигатель
-        LPG = 6, // Сжиженный нефтяной газ (LPG)
-        CNG = 7, // Сжатый природный газ (CNG)
-        Biofuel = 8, // Биотопливо
-        Other = 9 // Другой тип двигателя
+        [Display(Name = "Тип двигателя не указан")]
+        None = 0,
+
+        [Display(Name = "Бензиновый двигатель")]
+        Petrol = 1,
+
+        [Display(Name = "Дизельный двигатель")]
+        Diesel = 2,
+
+        [Display(Name = "Электрический двигатель")]
+        Electric = 3,
+
+        [Display(Name = "Гибридный двигатель")]
+        Hybrid = 4,
+
+        [Display(Name = "Водородный двигатель")]
+        Hydrogen = 5,
+
+        [Display(Name = "Сжиженный нефтяной газ (LPG)")]
+        LPG = 6,
+
+        [Display(Name = "Сжатый природный газ (CNG)")]
+        CNG = 7,
+
+        [Display(Name = "Биотопливо")]
+        Biofuel = 8,
+
+        [Display(Name = "Другой тип двигателя")]
+        Other = 9
     }
 }

@@ -1,0 +1,112 @@
+﻿@using CarManager.Domain.Enums;
+@model CarManager.API.Models.Car.CarViewModel
+
+@{
+    ViewData["Title"] = "Отредактировать автомобиль";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Отредактировать автомобиль</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Brand" class="control-label"></label>
+        <input asp-for="Brand" class="form-control" />
+        <span asp-validation-for="Brand" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Model" class="control-label"></label>
+        <input asp-for="Model" class="form-control" />
+        <span asp-validation-for="Model" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Year" class="control-label"></label>
+        <input asp-for="Year" class="form-control" />
+        <span asp-validation-for="Year" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Price" class="control-label"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Color" class="control-label"></label>
+        <input asp-for="Color" class="form-control" />
+        <span asp-validation-for="Color" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="LicensePlate" class="control-label"></label>
+        <input asp-for="LicensePlate" class="form-control" />
+        <span asp-validation-for="LicensePlate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description" class="control-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ImageUrl" class="control-label"></label>
+        <input asp-for="ImageUrl" class="form-control" />
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Mileage" class="control-label"></label>
+        <input asp-for="Mileage" class="form-control" />
+        <span asp-validation-for="Mileage" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Condition" class="control-label"></label>
+        <input asp-for="Condition" class="form-control" />
+        <span asp-validation-for="Condition" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="VIN" class="control-label"></label>
+        <input asp-for="VIN" class="form-control" />
+        <span asp-validation-for="VIN" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="EngineType" class="control-label"></label>
+        <select asp-for="EngineType" class="form-control" asp-items="Html.GetEnumSelectList<EngineType>()"></select>
+        <span asp-validation-for="EngineType" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TransmissionType" class="control-label"></label>
+        <select asp-for="TransmissionType" class="form-control" asp-items="Html.GetEnumSelectList<TransmissionType>()"></select>
+        <span asp-validation-for="TransmissionType" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FuelType" class="control-label"></label>
+        <select asp-for="FuelType" class="form-control" asp-items="Html.GetEnumSelectList<FuelType>()"></select>
+        <span asp-validation-for="FuelType" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="BodyType" class="control-label"></label>
+        <select asp-for="BodyType" class="form-control" asp-items="Html.GetEnumSelectList<BodyType>()"></select>
+        <span asp-validation-for="BodyType" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Обновить</button>
+    <a asp-action="Index" class="btn btn-secondary">Отменить</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

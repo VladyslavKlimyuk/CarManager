@@ -1,0 +1,17 @@
+﻿@model CarManager.API.Models.Car.CarViewModel
+
+@{
+    ViewData["Title"] = "Продажа авто";
+}
+
+<h2>Продать автомобиль</h2>
+<p>Вы уверены, что хотите продать <strong>@Model.Brand @Model.Model</strong>?</p>
+
+<form asp-action="SellConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-warning">Продать</button>
+    <a asp-action="UserCars" class="btn btn-secondary">Отмена</a>
+</form>
+
+@* ПРИ ПОПЫТКЕ УДАЛИТЬ АВТО ВЫЛЕЗАЕТ ИСКЛЮЧЕНИЕ, КОТОРОЕ НУЖНО ИСПРАВИТЬ !!! *@
+@* ЕЩЁ В БАЗЕ ДАННЫХ НЕ ОБНОВЛЯЕТСЯ СВОЙСТВО SoldAt, НУЖНО ИСПРАВИТЬ !!! *@

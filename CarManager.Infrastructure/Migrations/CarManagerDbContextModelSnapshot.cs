@@ -95,8 +95,15 @@ namespace CarManager.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<string>("BodyType")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Brand")
                         .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("BuyerId")
                         .HasColumnType("text");
 
                     b.Property<string>("Color")
@@ -125,6 +132,9 @@ namespace CarManager.Infrastructure.Migrations
                     b.Property<string>("ImageUrl")
                         .HasColumnType("text");
 
+                    b.Property<bool>("IsSold")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTime>("LastUpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -146,6 +156,9 @@ namespace CarManager.Infrastructure.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("numeric");
 
+                    b.Property<DateTime?>("SoldAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("TransmissionType")
                         .IsRequired()
                         .HasColumnType("text");
@@ -157,6 +170,8 @@ namespace CarManager.Infrastructure.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("BuyerId");
 
                     b.HasIndex("OwnerId");
 
@@ -297,11 +312,18 @@ namespace CarManager.Infrastructure.Migrations
 
             modelBuilder.Entity("CarManager.Domain.Entities.Car", b =>
                 {
+                    b.HasOne("CarManager.Domain.Entities.ApplicationUser", "Buyer")
+                        .WithMany()
+                        .HasForeignKey("BuyerId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("CarManager.Domain.Entities.ApplicationUser", "Owner")
                         .WithMany()
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Buyer");
 
                     b.Navigation("Owner");
                 });

@@ -24,5 +24,9 @@ namespace CarManager.Domain.Entities
         public int Mileage { get; set; }
         public string Condition { get; set; } = null!;
         public string? VIN { get; set; }
+        public bool IsSold { get; set; }
+        public string? BuyerId { get; set; }
+        public ApplicationUser? Buyer { get; set; }
+        public DateTime? SoldAt { get; set; }
     }
 }

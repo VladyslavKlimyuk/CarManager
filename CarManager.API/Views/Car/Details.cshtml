@@ -1,21 +1,73 @@
-﻿@model CarManager.Application.DTOs.CarDto
+﻿@model CarManager.API.Models.Car.CarViewModel
+
 @{
-    ViewData["Title"] = "Информация об авто";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Подробности об автомобиле";
 }
-<h1>@Model.Brand @Model.Model</h1>
-<ul class="list-group">
-    <li class="list-group-item">Год выпуска: @Model.Year</li>
-    <li class="list-group-item">Цена: @Model.Price</li>
-    <li class="list-group-item">Цвет: @Model.Color</li>
-    <li class="list-group-item">Пробег: @Model.Mileage</li>
-    <li class="list-group-item">Тип двигателя: @Model.EngineType</li>
-    <li class="list-group-item">Топливо: @Model.FuelType</li>
-    <li class="list-group-item">Кузов: @Model.BodyType</li>
-    <li class="list-group-item">Описание: @Model.Description</li>
-    <li class="list-group-item">VIN: @Model.VIN</li>
-</ul>
-<p>
-    <a href="/Car/Edit/@Model.Id" class="btn btn-warning">Редактировать</a>
-    <a href="/Car/Delete/@Model.Id" class="btn btn-danger">Удалить</a>
-</p>
+
+<h1>Подробности об автомобиле</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}
+
+<div>
+    <h4>@Model.Brand @Model.Model</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Цена</dt>
+        <dd class="col-sm-10">@Model.Price ₴</dd>
+
+        <dt class="col-sm-2">Год</dt>
+        <dd class="col-sm-10">@Model.Year</dd>
+
+        <dt class="col-sm-2">Тип кузова</dt>
+        <dd class="col-sm-10">@Model.BodyType</dd>
+
+        <dt class="col-sm-2">Продано</dt>
+        <dd class="col-sm-10">@(Model.IsSold ? "Так" : "Ні")</dd>
+
+        @if (Model.SoldAt.HasValue)
+        {
+            <dt class="col-sm-2">Дата продажи</dt>
+            <dd class="col-sm-10">@Model.SoldAt.Value.ToString("dd.MM.yyyy HH:mm")</dd>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.BuyerId))
+        {
+            <dt class="col-sm-2">Покупатель</dt>
+            <dd class="col-sm-10">@Model.BuyerId</dd>
+        }
+    </dl>
+</div>
+
+<hr />
+
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+
+    @* Кнопка "Редактировать" только для админа! *@
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Редактировать</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Удалить</a>
+    }
+
+    @* Кнопка "Купить" только для пользователя, если авто доступно для покупки! *@
+    @if (User.IsInRole("User") && !Model.IsSold && string.IsNullOrEmpty(Model.BuyerId))
+    {
+        <form asp-action="Buy" asp-route-id="@Model.Id" method="post" class="d-inline">
+            <button type="submit" class="btn btn-success">Купить</button>
+        </form>
+    }
+
+    @* Кнопка "Продать" только для пользователя, если он владеет данным автомобилем! *@
+    @if (User.IsInRole("User") && Model.IsSold && !string.IsNullOrEmpty(Model.BuyerId))
+    {
+        <form asp-action="SellConfirmed" asp-route-id="@Model.Id" method="post" class="d-inline">
+            <button type="submit" class="btn btn-outline-danger">Продать</button>
+        </form>
+    }
+</div>

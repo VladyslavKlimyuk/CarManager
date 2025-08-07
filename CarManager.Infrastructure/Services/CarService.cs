@@ -4,6 +4,7 @@ using CarManager.Application.Interfaces.Services;
 using CarManager.Domain.Entities;
 using CarManager.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using CarManager.Application.Interfaces.Repositories;
 
 namespace CarManager.Infrastructure.Services;
 
@@ -11,11 +12,13 @@ public class CarService : ICarService
 {
     private readonly CarManagerDbContext _context;
     private readonly IMapper _mapper;
+    private readonly ICarRepository _carRepository;
 
-    public CarService(CarManagerDbContext context, IMapper mapper)
+    public CarService(CarManagerDbContext context, IMapper mapper, ICarRepository carRepository)
     {
         _context = context;
         _mapper = mapper;
+        _carRepository = carRepository;
     }
 
     public async Task<List<CarDto>> GetAllAsync()
@@ -44,11 +47,24 @@ public class CarService : ICarService
 
     public async Task<bool> UpdateAsync(CarDto dto)
     {
-        var car = await _context.Cars.FindAsync(dto.Id);
-        if (car == null) return false;
+        var existingCar = await _context.Cars.FirstOrDefaultAsync(c => c.Id == dto.Id);
+        if (existingCar == null) return false;
 
-        _mapper.Map(dto, car);
-        car.LastUpdatedAt = DateTime.UtcNow;
+        existingCar.Brand = dto.Brand;
+        existingCar.Model = dto.Model;
+        existingCar.Year = dto.Year;
+        existingCar.Color = dto.Color;
+        existingCar.BodyType = dto.BodyType;
+        existingCar.EngineType = dto.EngineType;
+        existingCar.TransmissionType = dto.TransmissionType;
+        existingCar.Mileage = dto.Mileage;
+        existingCar.Price = dto.Price;
+        existingCar.LicensePlate = dto.LicensePlate;
+        existingCar.Description = dto.Description;
+        existingCar.LastUpdatedAt = DateTime.UtcNow;
+
+        existingCar.BuyerId = dto.BuyerId;
+        existingCar.IsSold = dto.IsSold;
 
         await _context.SaveChangesAsync();
         return true;
@@ -63,4 +79,27 @@ public class CarService : ICarService
         await _context.SaveChangesAsync();
         return true;
     }
+
+    public async Task<IEnumerable<CarDto>> GetCarsByBuyerIdAsync(string buyerId)
+    {
+        var cars = await _carRepository.GetAllAsync();
+        return cars.Where(c => c.BuyerId == buyerId)
+                   .Select(c => _mapper.Map<CarDto>(c));
+    }
+
+    public async Task<bool> BuyCarAsync(Guid carId, string buyerId)
+    {
+        var car = await _context.Cars.FindAsync(carId);
+        if (car == null || car.IsSold) return false;
+
+        car.BuyerId = buyerId;
+        car.IsSold = true;
+        car.LastUpdatedAt = DateTime.UtcNow;
+
+        _context.Cars.Update(car);
+        await _context.SaveChangesAsync();
+
+        return true;
+    }
+
 }
