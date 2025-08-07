@@ -6,6 +6,7 @@ using CarManager.Infrastructure.Services;
 using CarManager.Infrastructure.Repositories;
 using CarManager.Application.Interfaces.Services;
 using CarManager.Application.Interfaces.Repositories;
+using CarManager.API.Mapping;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +27,7 @@ builder.Services.AddScoped<ICarService, CarService>();
 builder.Services.AddScoped<ICarRepository, CarRepository>();
 
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+builder.Services.AddAutoMapper(typeof(CarProfileAPI));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -54,8 +56,9 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-using (var scope = app.Services.CreateScope())
+if (app.Environment.IsDevelopment())
 {
+    using var scope = app.Services.CreateScope();
     var services = scope.ServiceProvider;
     await IdentityDataInitializer.SeedRolesAndAdminAsync(services);
 }

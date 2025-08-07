@@ -1,31 +1,82 @@
-﻿namespace CarManager.Domain.Enums
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace CarManager.Domain.Enums
 {
     public enum BodyType
     {
-        None = 0, // Тип кузова не указан
-        Sedan = 1, // Седан
-        Hatchback = 2, // Хэтчбек
-        Coupe = 3, // Купе
-        Convertible = 4, // Кабриолет
-        SUV = 5, // Внедорожник
-        Minivan = 6, // Минивэн
-        Pickup = 7, // Пикап
-        StationWagon = 8, // Универсал
-        Crossover = 9, // Кроссовер
-        Roadster = 10, // Родстер
-        Microcar = 11, // Микроавтомобиль
-        Van = 12, // Фургон
-        Limousine = 13, // Лимузин
-        SportsCar = 14, // Спортивный автомобиль
-        ClassicCar = 15, // Классический автомобиль
-        OffRoad = 16, // Внедорожный автомобиль
-        ElectricCar = 17, // Электрический автомобиль
-        HybridCar = 18, // Гибридный автомобиль
-        LuxuryCar = 19, // Роскошный автомобиль
-        Supercar = 20, // Суперкар
-        Microvan = 21, // Микроавтобус
-        CompactCar = 22, // Компактный автомобиль
-        FullSizeCar = 23, // Полноразмерный автомобиль
-        Other = 24 // Другой тип кузова
+        [Display(Name = "Тип кузова не указан")]
+        None = 0,
+
+        [Display(Name = "Седан")]
+        Sedan = 1,
+
+        [Display(Name = "Хэтчбек")]
+        Hatchback = 2,
+
+        [Display(Name = "Купе")]
+        Coupe = 3,
+
+        [Display(Name = "Кабриолет")]
+        Convertible = 4,
+
+        [Display(Name = "Внедорожник")]
+        SUV = 5,
+
+        [Display(Name = "Минивэн")]
+        Minivan = 6,
+
+        [Display(Name = "Пикап")]
+        Pickup = 7,
+
+        [Display(Name = "Универсал")]
+        StationWagon = 8,
+
+        [Display(Name = "Кроссовер")]
+        Crossover = 9,
+
+        [Display(Name = "Родстер")]
+        Roadster = 10,
+
+        [Display(Name = "Микроавтомобиль")]
+        Microcar = 11,
+
+        [Display(Name = "Фургон")]
+        Van = 12,
+
+        [Display(Name = "Лимузин")]
+        Limousine = 13,
+
+        [Display(Name = "Спортивный автомобиль")]
+        SportsCar = 14,
+
+        [Display(Name = "Классический автомобиль")]
+        ClassicCar = 15,
+
+        [Display(Name = "Внедорожный автомобиль")]
+        OffRoad = 16,
+
+        [Display(Name = "Электрический автомобиль")]
+        ElectricCar = 17,
+
+        [Display(Name = "Гибридный автомобиль")]
+        HybridCar = 18,
+
+        [Display(Name = "Роскошный автомобиль")]
+        LuxuryCar = 19,
+
+        [Display(Name = "Суперкар")]
+        Supercar = 20,
+
+        [Display(Name = "Микроавтобус")]
+        Microvan = 21,
+        
+        [Display(Name = "Компактный автомобиль")]
+        CompactCar = 22,
+
+        [Display(Name = "Полноразмерный автомобиль")]
+        FullSizeCar = 23,
+
+        [Display(Name = "Другой тип кузова")]
+        Other = 24
     }
 }

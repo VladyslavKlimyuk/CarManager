@@ -1,12 +1,20 @@
-﻿@model CarManager.Application.DTOs.CarDto
+﻿@model CarManager.API.Models.Car.CarViewModel
+
 @{
-    ViewData["Title"] = "Удаление авто";
+    ViewData["Title"] = "Удаление автомобиля";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-<h1>Удалить автомобиль?</h1>
-<p>Вы уверены, что хотите удалить <strong>@Model.Brand @Model.Model</strong>?</p>
-<form asp-action="DeleteConfirmed" method="post">
+
+<h2>Удалить автомобиль</h2>
+
+<div class="alert alert-warning">
+    Вы уверены, что хотите удалить <strong>@Model.Brand @Model.Model</strong>?
+</div>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
     <input type="hidden" asp-for="Id" />
+
     <button type="submit" class="btn btn-danger">Удалить</button>
-    <a href="/Car" class="btn btn-secondary">Отмена</a>
+    <a asp-action="Index" class="btn btn-secondary">Отменить</a>
 </form>
