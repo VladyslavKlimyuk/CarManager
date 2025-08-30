@@ -1,0 +1,12 @@
+﻿@model CarManager.API.Models.Account.VerifyPhoneNumberViewModel
+
+<h2>Подтверждение телефона</h2>
+<form asp-action="VerifyPhoneNumber" method="post">
+    <input type="hidden" asp-for="PhoneNumber" />
+    <div class="form-group">
+        <label asp-for="Code"></label>
+        <input asp-for="Code" class="form-control" />
+        <span asp-validation-for="Code" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Подтвердить</button>
+</form>

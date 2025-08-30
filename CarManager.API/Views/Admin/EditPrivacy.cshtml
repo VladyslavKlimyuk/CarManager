@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Изменение политики конфиденциальности";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h1>@ViewData["Title"]</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<form asp-action="EditPrivacy" method="post">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label for="policyText" class="form-label">Текст политики конфиденциальности</label>
+        <textarea id="policyText" name="policyText" class="form-control" rows="12">@ViewBag.Policy</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+</form>

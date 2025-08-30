@@ -9,11 +9,16 @@ namespace CarManager.API.Controllers
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly ILogger<AccountController> _logger;
 
-        public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
+        public AccountController(
+            UserManager<ApplicationUser> userManager,
+            SignInManager<ApplicationUser> signInManager,
+            ILogger<AccountController> logger)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _logger = logger;
         }
 
         [HttpGet]
@@ -61,6 +66,64 @@ namespace CarManager.API.Controllers
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
+            return RedirectToAction("Index", "Home");
+        }
+
+        // ---------------- ДОБАВЛЕНИЕ НОМЕРА ТЕЛЕФОНА ----------------
+        [HttpGet]
+        public IActionResult AddPhoneNumber() => View();
+
+        [HttpPost]
+        public async Task<IActionResult> AddPhoneNumber(AddPhoneNumberViewModel model)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return RedirectToAction("Login");
+
+            var code = await _userManager.GenerateChangePhoneNumberTokenAsync(user, model.PhoneNumber);
+            _logger.LogInformation($"Код для {model.PhoneNumber}: {code}");
+
+            // Здесь можно подключить SMS-провайдер
+            return RedirectToAction("VerifyPhoneNumber", new { phoneNumber = model.PhoneNumber });
+        }
+
+        [HttpGet]
+        public IActionResult VerifyPhoneNumber(string phoneNumber)
+        {
+            return View(new VerifyPhoneNumberViewModel { PhoneNumber = phoneNumber });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> VerifyPhoneNumber(VerifyPhoneNumberViewModel model)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return RedirectToAction("Login");
+
+            var result = await _userManager.ChangePhoneNumberAsync(user, model.PhoneNumber, model.Code);
+
+            if (result.Succeeded)
+                return RedirectToAction("Index", "Home");
+
+            ModelState.AddModelError(string.Empty, "Не удалось подтвердить номер телефона.");
+            return View(model);
+        }
+
+        // ---------------- ВКЛЮЧЕНИЕ ДВУХФАКТОРНОЙ АУТЕНТИФИКАЦИИ ----------------
+        [HttpGet]
+        public IActionResult EnableTwoFactorAuthentication() => View();
+
+        [HttpPost]
+        public async Task<IActionResult> EnableTwoFactorAuthentication(bool enable)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return RedirectToAction("Login");
+
+            await _userManager.SetTwoFactorEnabledAsync(user, enable);
+
+            _logger.LogInformation($"Пользователь {user.Email} изменил 2FA на: {enable}");
             return RedirectToAction("Index", "Home");
         }
     }
