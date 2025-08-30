@@ -1,5 +1,7 @@
-﻿@{
+﻿@using System.Globalization
+@{
     Layout = null;
+    var currentCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
 }
 <!DOCTYPE html>
 <html>
@@ -9,45 +11,67 @@
     <title>@ViewData["Title"] - Менеджер авто</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body {
-            background-color: #f4fff4; /* нежно-зелёный */
-        }
-        .navbar {
-            background-color: #eaffea; /* нежно-зелёный */
-        }
+        body { background-color: #f4fff4; }
+        .navbar { background-color: #eaffea; }
         .container {
-            background-color: #ffffff; /* белый */
+            background-color: #ffffff;
             border-radius: 10px;
             padding: 30px;
             margin-top: 20px;
             box-shadow: 0 0 10px rgba(0,0,0,0.1);
         }
-        h1, h2, h3 {
-            color: #333;
-        }
-        label {
-            font-weight: bold;
-        }
-        .btn-primary {
-            background-color: #ffd; /* нежно-жёлтый */
-            color: #333;
-            border: 1px solid #ccc;
-        }
-        .btn-primary:hover {
-            background-color: #ffecb3;
-        }
+        h1, h2, h3 { color: #333; }
+        label { font-weight: bold; }
+        .btn-primary { background-color: #ffd; color: #333; border: 1px solid #ccc; }
+        .btn-primary:hover { background-color: #ffecb3; }
+        .lang-select { width: 120px; }
     </style>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
-            <a class="navbar-brand" href="/Car">CarManager</a>
-            <div class="d-flex ms-auto">
+            <a class="navbar-brand" href="/Car">Менеджер авто</a>
+            <a href="/Home/Privacy" class="btn btn-link ms-2">Политика конфиденциальности</a>
+            <div class="d-flex ms-auto align-items-center">
+                <!-- Переключатель языка -->
+                @* @await Component.InvokeAsync("LanguageSelector") *@
+                <form asp-controller="Language" asp-action="SetLanguage" method="post" class="me-2">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                    <select name="culture" class="form-select form-select-sm lang-select" onchange="this.form.submit()">
+                        <option value="en" selected="@(currentCulture == "en")">English</option>
+                        <option value="ru" selected="@(currentCulture == "ru")">Русский</option>
+                        <option value="uk" selected="@(currentCulture == "uk")">Українська</option>
+                    </select>
+                </form>
+
                 @if (User.Identity?.IsAuthenticated ?? false)
                 {
                     @if (User.IsInRole("Admin"))
                     {
-                        <a href="/Admin" class="btn btn-sm btn-warning me-2">Панель администратора</a>
+                        <!-- Панель администратора -->
+                        <div class="dropdown me-2">
+                            <button class="btn btn-warning btn-sm dropdown-toggle" type="button" id="adminPanelDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                Панель администратора
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminPanelDropdown">
+                                <li><a class="dropdown-item" href="/Admin/Users">Информация о пользователях</a></li>
+                                <li><a class="dropdown-item" href="/Admin/EditPrivacy">Изменение политики конфиденциальности</a></li>
+                            </ul>
+                        </div>
+                    }
+                    else
+                    {
+                        <!-- Настройки аккаунта -->
+                        <div class="dropdown me-2">
+                            <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" id="accountSettingsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                Настройки аккаунта
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountSettingsDropdown">
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="AddPhoneNumber">Добавить номер телефона</a></li>
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="EnableTwoFactorAuthentication">Активировать двухфакторную аутентификацию</a></li>
+                            </ul>
+                        </div>
                     }
                     <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
                         <button type="submit" class="btn btn-sm btn-outline-secondary me-2">Выйти</button>
@@ -64,5 +88,6 @@
         @RenderBody()
     </div>
     @RenderSection("Scripts", required: false)
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

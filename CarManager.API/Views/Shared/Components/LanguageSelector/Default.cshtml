@@ -1,0 +1,3 @@
+﻿<form asp-controller="Localization" asp-action="SetLanguage" method="post" class="d-inline">
+    <select name="culture" asp-items="ViewBag.Languages" class="form-select form-select-sm" onchange="this.form.submit()"></select>
+</form>

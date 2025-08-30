@@ -1,8 +1,43 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using CarManager.API.Resources;
+
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = "Главная";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">@* @Localizer["Welcome"] *@Добро пожаловать!</h1>
+    <p>@* @Localizer["WelcomeDescription"] *@Добро пожаловать в сервис продажи и покупки автомобилей!</p>
+    <a asp-controller="Car" asp-action="Index" class="btn btn-primary btn-lg my-3">@* @Localizer["GoToCarList"] *@Перейти к списку автомобилей</a>
+</div>
+
+<div class="row justify-content-center my-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Авто">
+            <div class="card-body">
+                <h5 class="card-title">@* @Localizer["BuyCar"] *@Купить автомобиль</h5>
+                <p class="card-text">@* @Localizer["BuyCarDescription"] *@Выберите автомобиль из большого ассортимента и оформите покупку онлайн.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <img src="https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg?auto=compress&w=400&q=80" class="card-img-top" alt="Продажа">
+            <div class="card-body">
+                <h5 class="card-title">@* @Localizer["SellCar"] *@Продать автомобиль</h5>
+                <p class="card-text">@* @Localizer["SellCarDescription"] *@Разместите свой автомобиль и найдите покупателя быстро и удобно.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <img src="https://images.unsplash.com/photo-1461632830798-3adb3034e4c8?auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Поддержка">
+            <div class="card-body">
+                <h5 class="card-title">@* @Localizer["Support"] *@Поддержка</h5>
+                <p class="card-text">@* @Localizer["SupportDescription"] *@Наша команда всегда готова помочь вам с любыми вопросами по покупке или продаже.</p>
+            </div>
+        </div>
+    </div>
 </div>
