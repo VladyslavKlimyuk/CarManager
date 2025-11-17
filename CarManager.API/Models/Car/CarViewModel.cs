@@ -37,6 +37,9 @@ namespace CarManager.API.Models.Car
         [Url(ErrorMessage = "Некорректная ссылка на фото автомобиля.")]
         public string? ImageUrl { get; set; }
 
+        [Display(Name = "Фото автомобиля")]
+        public IFormFile? ImageFile { get; set; }
+
         [Range(0, 1000000, ErrorMessage = "Пробег должен быть неотрицательным.")]
         public int Mileage { get; set; }
 

@@ -1,73 +1,70 @@
 ﻿@model CarManager.API.Models.Car.CarViewModel
 
 @{
-    ViewData["Title"] = "Подробности об автомобиле";
+    ViewData["Title"] = $"{Model.Brand} {Model.Model}";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Подробности об автомобиле</h1>
-
-@if (TempData["Message"] != null)
-{
-    <div class="alert alert-success">
-        @TempData["Message"]
+<div class="row">
+    <!-- Фото -->
+    <div class="col-md-8">
+        <img src="@(!string.IsNullOrEmpty(Model.ImageUrl) ? Model.ImageUrl : "/images/no-photo.png")"
+             alt="@Model.Brand @Model.Model"
+             class="img-fluid rounded shadow-sm w-100"
+             style="max-height: 400px; object-fit: cover;" />
     </div>
-}
 
-<div>
-    <h4>@Model.Brand @Model.Model</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">Цена</dt>
-        <dd class="col-sm-10">@Model.Price ₴</dd>
+    <!-- Блок с ценой и кнопками -->
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h3>@Model.Brand @Model.Model (@Model.Year)</h3>
+                <h4 class="text-success fw-bold">@Model.Price.ToString("C0")</h4>
 
-        <dt class="col-sm-2">Год</dt>
-        <dd class="col-sm-10">@Model.Year</dd>
+                <p class="text-muted">@Model.Mileage.ToString("N0") км • @Model.FuelType • @Model.TransmissionType</p>
 
-        <dt class="col-sm-2">Тип кузова</dt>
-        <dd class="col-sm-10">@Model.BodyType</dd>
+                @if (User.IsInRole("User") && !Model.IsSold)
+                {
+                    <form asp-action="Buy" asp-route-id="@Model.Id" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-success w-100">Купить</button>
+                    </form>
+                }
+                @if (User.IsInRole("User") && Model.IsSold)
+                {
+                    <span class="badge bg-secondary d-block mt-2">Продано</span>
+                }
 
-        <dt class="col-sm-2">Продано</dt>
-        <dd class="col-sm-10">@(Model.IsSold ? "Так" : "Ні")</dd>
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="d-flex gap-2 mt-3">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning flex-fill">Редактировать</a>
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger flex-fill">Удалить</a>
+                    </div>
+                }
 
-        @if (Model.SoldAt.HasValue)
-        {
-            <dt class="col-sm-2">Дата продажи</dt>
-            <dd class="col-sm-10">@Model.SoldAt.Value.ToString("dd.MM.yyyy HH:mm")</dd>
-        }
-
-        @if (!string.IsNullOrEmpty(Model.BuyerId))
-        {
-            <dt class="col-sm-2">Покупатель</dt>
-            <dd class="col-sm-10">@Model.BuyerId</dd>
-        }
-    </dl>
+                <a asp-action="Index" class="btn btn-outline-secondary w-100 mt-3">Назад к списку</a>
+            </div>
+        </div>
+    </div>
 </div>
 
-<hr />
+<hr class="my-4" />
 
-<div class="mt-3">
-    <a asp-action="Index" class="btn btn-secondary">Назад</a>
-
-    @* Кнопка "Редактировать" только для админа! *@
-    @if (User.IsInRole("Admin"))
-    {
-        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Редактировать</a>
-        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Удалить</a>
-    }
-
-    @* Кнопка "Купить" только для пользователя, если авто доступно для покупки! *@
-    @if (User.IsInRole("User") && !Model.IsSold && string.IsNullOrEmpty(Model.BuyerId))
-    {
-        <form asp-action="Buy" asp-route-id="@Model.Id" method="post" class="d-inline">
-            <button type="submit" class="btn btn-success">Купить</button>
-        </form>
-    }
-
-    @* Кнопка "Продать" только для пользователя, если он владеет данным автомобилем! *@
-    @if (User.IsInRole("User") && Model.IsSold && !string.IsNullOrEmpty(Model.BuyerId))
-    {
-        <form asp-action="SellConfirmed" asp-route-id="@Model.Id" method="post" class="d-inline">
-            <button type="submit" class="btn btn-outline-danger">Продать</button>
-        </form>
-    }
+<!-- Характеристики -->
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h4 class="mb-3">Характеристики</h4>
+        <table class="table">
+            <tbody>
+                <tr><th>Марка</th><td>@Model.Brand</td></tr>
+                <tr><th>Модель</th><td>@Model.Model</td></tr>
+                <tr><th>Год</th><td>@Model.Year</td></tr>
+                <tr><th>Пробег</th><td>@Model.Mileage.ToString("N0") км</td></tr>
+                <tr><th>Топливо</th><td>@Model.FuelType</td></tr>
+                <tr><th>Коробка</th><td>@Model.TransmissionType</td></tr>
+                <tr><th>Цена</th><td>@Model.Price.ToString("C0")</td></tr>
+            </tbody>
+        </table>
+    </div>
 </div>

@@ -26,4 +26,8 @@
     <ProjectReference Include="..\CarManager.Infrastructure\CarManager.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\images\cars\" />
+  </ItemGroup>
+
 </Project>
