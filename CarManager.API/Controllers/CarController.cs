@@ -62,6 +62,23 @@ namespace CarManager.API.Controllers
             var user = await _userManager.GetUserAsync(User);
             if (user == null) return Unauthorized();
 
+            if (viewModel.ImageFile != null)
+            {
+                var fileName = Guid.NewGuid() + Path.GetExtension(viewModel.ImageFile.FileName);
+                var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images/cars", fileName);
+
+                // Создаём папку, если нет
+                Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await viewModel.ImageFile.CopyToAsync(stream);
+                }
+
+                // путь для отображения (без wwwroot)
+                viewModel.ImageUrl = "/images/cars/" + fileName;
+            }
+
             viewModel.OwnerId = user.Id;
             viewModel.IsSold = false;
 
